@@ -1,3 +1,5 @@
+[Background on why these options were chosen](https://github.com/TachyonCMS/tachyon-framework/wiki/Implementing-Layouts-and-Pages-in-Vue).
+
 ## Create a Vue project
 
 ```bash
