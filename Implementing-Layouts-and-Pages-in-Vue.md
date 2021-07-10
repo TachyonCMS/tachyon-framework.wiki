@@ -1,4 +1,4 @@
-This post covers routing in Vue. We'll start with [a basic app created through the Vue CLI](https://dev.to/bwinkers/creating-a-reusable-framework-with-amplify-vue-vuetify-vuex-and-vue-router-b0e) and implement routes that define the page and template. 
+This post covers routing to defined templates and pages in Vue. We'll start with [a basic app created through the Vue CLI](https://dev.to/bwinkers/creating-a-reusable-framework-with-amplify-vue-vuetify-vuex-and-vue-router-b0e) and implement routes that define the page and template. 
 
 ## The Starting Point
 
