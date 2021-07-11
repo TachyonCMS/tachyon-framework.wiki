@@ -67,13 +67,83 @@ Originally, the code used a file in `/views` to provide unique content.
 '../views/About.vue'
 ```
 
-We'll get rid of `/views` and add new `/layouts` and `/pages` directories.
+We'll change the name of `/views` to  `/pages` and add a `/layouts` directories.
 
 ## Implementation Points
 
+There only a couple of small changes need to support this behavior.
+
+1. Update App.vue
+
+2. Update /router/index.js
+
+3. Add new route files
+
 ### App.vue
 
-### /router/
+Initially, you will see a template like this defined in a default Vue CLI app.
+
+```javascript
+<template>
+  <div id="app">
+    <div id="nav">
+      <router-link to="/">Home</router-link> |
+      <router-link to="/about">About</router-link>
+    </div>
+    <router-view/>
+  </div>
+</template>
+```
+
+We'll change that to:
+
+```javascript
+<template>
+  <v-app>
+    <component :is="currentLayout" v-if="isRouterLoaded">
+      <transition name="fade" mode="out-in">
+        <router-view />
+      </transition>
+    </component>
+  </v-app>
+</template>
+```
+
+We're using the [Vuetify `v-app`](https://vuetifyjs.com/en/api/v-app/)
+
+```javascript
+<v-app>
+</v-app>
+```
+
+We'll map the component to the `routedLayout` after the router is loaded.
+
+```javascript
+<component :is="routedLayout" v-if="isRouted">
+```
+
+We then need to import each **layout** and include it in the exported components.
+
+```javascript
+// Layouts
+import appLayout from './layouts/AppLayout'
+import landingLayout from './layouts/LandingLayout'
+import errorLayout from './layouts/ErrorLayout'
+```
+
+### /router/index.js
+
+We want to remove any existing routes and move to loading routes from collections defined in individual files.
+
+### /router/auth.js
+
+### /router/homepage.js
+
+### /router/required.js
+
+
+
+
 
 
 
